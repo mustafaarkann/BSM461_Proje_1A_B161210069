@@ -1,0 +1,8 @@
+# tuzlama-deneyi.txt — 2026-12-09 14:17:54
+Tuzlama deneyi — broadcast ve AQE kapalı, sort-merge join, 8 shuffle bölümü
+Veri: 2,987,935 satır Delta tablosu ⋈ 500 satır urunler.csv
+Join görevlerinde en dolu ÷ ortalama: ÖNCE 2.20 (en dolu görev 819,871 satır) · SONRA 1.43 (en dolu görev 534,355 satır)
+ÖNCE  (urun_id tek anahtar)      : 0.72, 0.75, 0.65 s → ort. 0.71 s
+SONRA (urun_id + tuz, 8 parça)   : 0.93, 0.80, 0.76 s → ort. 0.83 s
+Fark: -0.12 s (%-17.5)
+Broadcast join (varsayılan ayar)  : 0.51, 0.29, 0.31 s → ort. 0.37 s

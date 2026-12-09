@@ -1,0 +1,15 @@
+# Atomik yazma deneyi — 2026-12-09 17:21:07, kesme: yazma başladıktan 6 s sonra kill -9
+HAZIR: iki hedefe de 2,987,935 satır yazıldı
+
+── Yarıda kesilen overwrite: delta
+YAZMA BASLADI delta
+   → 6 s sonra süreç öldürüldü
+
+── Yarıda kesilen overwrite: parquet
+YAZMA BASLADI parquet
+   → 6 s sonra süreç öldürüldü
+
+── Kesintiden sonra iki hedef okunuyor
+DELTA  : sürümler [(0, 'WRITE')] · okunan satır 2,987,935
+         klasörde 7 parquet dosyası (commit edilmemiş artıklar dahil) — okuyucu yalnızca _delta_log'dakileri görür
+PARQUET: klasörde 0 veri dosyası + 98 _temporary dosyası · OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.

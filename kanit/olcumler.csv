@@ -1,33 +1,49 @@
 olcum_adi,parametre,deger,birim,tekrar_sayisi,betik,zaman,aciklama
-ham_json_boyut,s3://ham/satis,440.95,MB,1,is/toplu_is.py,2026-12-09 13:36:56,7 dosya
-okuma_sure,json_sema_cikarimi,2.42,s,3,is/toplu_is.py,2026-12-09 13:37:05,spark.read.json(...).count()
-okuma_sure,json_acik_sema,0.63,s,3,is/toplu_is.py,2026-12-09 13:37:05,spark.read.schema(sema).json(...).count()
-ham_satir,toplam,3000000,satir,1,is/toplu_is.py,2026-12-09 13:37:07,
-kirli_eksik_alan,en_az_bir_alan_bos,6037,satir,1,is/toplu_is.py,2026-12-09 13:37:07,
-kirli_eksik_alan,olay_zamani,0,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,siparis_id,1001,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,magaza_id,1037,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,urun_id,1030,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,adet,1004,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,birim_fiyat,1020,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_eksik_alan,tur,945,satir,1,is/toplu_is.py,2026-12-09 13:37:07,bu alanı boş olan satır
-kirli_gecersiz_deger,adet_veya_fiyat_<=0,0,satir,1,is/toplu_is.py,2026-12-09 13:37:17,
-tekrar_eden_olay,ayni_siparis_id,6028,satir,1,is/toplu_is.py,2026-12-09 13:37:17,
-idempotentlik_ciro_farki,tekrarlar_ayiklanmasa,19945825.70,TL,1,is/toplu_is.py,2026-12-09 13:37:22,net ciro %0.205 fazla çıkardı
-temiz_satir,tekil_gecerli,2987935,satir,1,is/toplu_is.py,2026-12-09 13:37:35,
-parquet_dosya_sayisi,dogrudan_yazim,56,dosya,1,is/toplu_is.py,2026-12-09 13:37:51,ort. 977 KB
-parquet_dosya_sayisi,repartition_tarih,7,dosya,1,is/toplu_is.py,2026-12-09 13:37:51,ort. 6.91 MB
-parquet_boyut,snappy_repartition_tarih,48.35,MB,1,is/toplu_is.py,2026-12-09 13:37:51,JSON'a göre %89.0 küçük
-ayni_sorgu_sure,json,1.41,s,3,is/toplu_is.py,2026-12-09 13:37:56,"son 3 gün, magaza başına ciro"
-ayni_sorgu_sure,parquet,0.24,s,3,is/toplu_is.py,2026-12-09 13:37:56,"son 3 gün, magaza başına ciro"
-delta_surum_satir,versionAsOf_0,2556005,satir,1,is/toplu_is.py,2026-12-09 13:38:02,2026-12-04 hariç
-delta_surum_satir,surum_1,2987935,satir,1,is/toplu_is.py,2026-12-09 13:38:02,2026-12-04 eklendi
-toplu_soru1_sure,broadcast_join,0.21,s,3,is/toplu_is.py,2026-12-09 13:38:03,kategori net ciro/kâr
-sicak_nokta_en_buyuk_anahtar,urun_id,20.57,yuzde,1,is/toplu_is.py,2026-12-09 13:38:06,
-sicak_nokta_bolum_orani,urun_id,2.20,kat,1,is/toplu_is.py,2026-12-09 13:38:06,8 bölüm; 1.00 = mükemmel denge
-sicak_nokta_en_buyuk_anahtar,magaza_id,10.71,yuzde,1,is/toplu_is.py,2026-12-09 13:38:06,
-sicak_nokta_bolum_orani,magaza_id,2.86,kat,1,is/toplu_is.py,2026-12-09 13:38:06,8 bölüm; 1.00 = mükemmel denge
-sicak_nokta_en_buyuk_anahtar,tarih,19.28,yuzde,1,is/toplu_is.py,2026-12-09 13:38:07,
-sicak_nokta_bolum_orani,tarih,3.95,kat,1,is/toplu_is.py,2026-12-09 13:38:07,8 bölüm; 1.00 = mükemmel denge
-sicak_nokta_en_buyuk_anahtar,urun_id+tuz(8),2.58,yuzde,1,is/toplu_is.py,2026-12-09 13:38:08,
-sicak_nokta_bolum_orani,urun_id+tuz(8),1.43,kat,1,is/toplu_is.py,2026-12-09 13:38:08,8 bölüm; 1.00 = mükemmel denge
+tuzlama_gorev_dengesi,once,2.20,kat,1,is/tuzlama_deneyi.py,2026-12-09 14:18:05,en dolu görev 819871 satır
+tuzlama_gorev_dengesi,sonra_8_tuz,1.43,kat,1,is/tuzlama_deneyi.py,2026-12-09 14:18:05,en dolu görev 534355 satır
+tuzlama_sure,once_sortmerge,0.71,s,3,is/tuzlama_deneyi.py,2026-12-09 14:18:11,broadcast/AQE kapalı
+tuzlama_sure,sonra_8_tuz,0.83,s,3,is/tuzlama_deneyi.py,2026-12-09 14:18:11,broadcast/AQE kapalı
+tuzlama_sure,broadcast_join,0.37,s,3,is/tuzlama_deneyi.py,2026-12-09 14:18:12,küçük tablo yayınlanınca join shuffle'ı yok
+kodek_boyut,snappy,48.32,MB,1,is/kodek_deneyi.py,2026-12-09 14:18:44,JSON'a göre %89.0 küçük
+kodek_yazma_sure,snappy,2.74,s,3,is/kodek_deneyi.py,2026-12-09 14:18:44,
+kodek_okuma_sure,snappy,0.46,s,3,is/kodek_deneyi.py,2026-12-09 14:18:44,tur=satis filtresi + magaza başına toplam
+kodek_boyut,zstd,35.79,MB,1,is/kodek_deneyi.py,2026-12-09 14:18:52,JSON'a göre %91.9 küçük
+kodek_yazma_sure,zstd,2.37,s,3,is/kodek_deneyi.py,2026-12-09 14:18:52,
+kodek_okuma_sure,zstd,0.20,s,3,is/kodek_deneyi.py,2026-12-09 14:18:52,tur=satis filtresi + magaza başına toplam
+kodek_boyut,gzip,35.01,MB,1,is/kodek_deneyi.py,2026-12-09 14:19:04,JSON'a göre %92.1 küçük
+kodek_yazma_sure,gzip,3.56,s,3,is/kodek_deneyi.py,2026-12-09 14:19:04,
+kodek_okuma_sure,gzip,0.20,s,3,is/kodek_deneyi.py,2026-12-09 14:19:04,tur=satis filtresi + magaza başına toplam
+ham_json_boyut,s3://ham/satis,440.95,MB,1,is/toplu_is.py,2026-12-09 14:19:47,7 dosya
+okuma_sure,json_sema_cikarimi,2.49,s,3,is/toplu_is.py,2026-12-09 14:19:56,spark.read.json(...).count()
+okuma_sure,json_acik_sema,0.56,s,3,is/toplu_is.py,2026-12-09 14:19:56,spark.read.schema(sema).json(...).count()
+ham_satir,toplam,3000000,satir,1,is/toplu_is.py,2026-12-09 14:19:59,
+kirli_eksik_alan,en_az_bir_alan_bos,6037,satir,1,is/toplu_is.py,2026-12-09 14:19:59,
+kirli_eksik_alan,olay_zamani,0,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,siparis_id,1001,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,magaza_id,1037,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,urun_id,1030,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,adet,1004,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,birim_fiyat,1020,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_eksik_alan,tur,945,satir,1,is/toplu_is.py,2026-12-09 14:19:59,bu alanı boş olan satır
+kirli_gecersiz_deger,adet_veya_fiyat_<=0,0,satir,1,is/toplu_is.py,2026-12-09 14:20:09,
+tekrar_eden_olay,ayni_siparis_id,6028,satir,1,is/toplu_is.py,2026-12-09 14:20:09,
+idempotentlik_ciro_farki,tekrarlar_ayiklanmasa,19945825.70,TL,1,is/toplu_is.py,2026-12-09 14:20:14,net ciro %0.205 fazla çıkardı
+temiz_satir,tekil_gecerli,2987935,satir,1,is/toplu_is.py,2026-12-09 14:20:29,
+parquet_dosya_sayisi,dogrudan_yazim,56,dosya,1,is/toplu_is.py,2026-12-09 14:20:46,ort. 977 KB
+parquet_dosya_sayisi,repartition_tarih,7,dosya,1,is/toplu_is.py,2026-12-09 14:20:46,ort. 6.91 MB
+parquet_boyut,snappy_repartition_tarih,48.35,MB,1,is/toplu_is.py,2026-12-09 14:20:46,JSON'a göre %89.0 küçük
+ayni_sorgu_sure,json,1.77,s,3,is/toplu_is.py,2026-12-09 14:20:53,"son 3 gün, magaza başına ciro"
+ayni_sorgu_sure,parquet,0.36,s,3,is/toplu_is.py,2026-12-09 14:20:53,"son 3 gün, magaza başına ciro"
+delta_surum_satir,versionAsOf_0,2556005,satir,1,is/toplu_is.py,2026-12-09 14:21:00,2026-12-04 hariç
+delta_surum_satir,surum_1,2987935,satir,1,is/toplu_is.py,2026-12-09 14:21:00,2026-12-04 eklendi
+toplu_soru1_sure,broadcast_join,0.23,s,3,is/toplu_is.py,2026-12-09 14:21:01,kategori net ciro/kâr
+sicak_nokta_en_buyuk_anahtar,urun_id,20.57,yuzde,1,is/toplu_is.py,2026-12-09 14:21:04,
+sicak_nokta_bolum_orani,urun_id,2.20,kat,1,is/toplu_is.py,2026-12-09 14:21:04,8 bölüm; 1.00 = mükemmel denge
+sicak_nokta_en_buyuk_anahtar,magaza_id,10.71,yuzde,1,is/toplu_is.py,2026-12-09 14:21:05,
+sicak_nokta_bolum_orani,magaza_id,2.86,kat,1,is/toplu_is.py,2026-12-09 14:21:05,8 bölüm; 1.00 = mükemmel denge
+sicak_nokta_en_buyuk_anahtar,tarih,19.28,yuzde,1,is/toplu_is.py,2026-12-09 14:21:06,
+sicak_nokta_bolum_orani,tarih,3.95,kat,1,is/toplu_is.py,2026-12-09 14:21:06,8 bölüm; 1.00 = mükemmel denge
+sicak_nokta_en_buyuk_anahtar,urun_id+tuz(8),2.58,yuzde,1,is/toplu_is.py,2026-12-09 14:21:06,
+sicak_nokta_bolum_orani,urun_id+tuz(8),1.43,kat,1,is/toplu_is.py,2026-12-09 14:21:06,8 bölüm; 1.00 = mükemmel denge
+atomik_deney,delta_kesinti_sonrasi_satir,2987935,satir,1,is/atomik_deney.py,2026-12-09 14:22:01,son sürüm 0
+atomik_deney,ciplak_parquet_kesinti_sonrasi_satir,-1,satir,1,is/atomik_deney.py,2026-12-09 14:22:01,OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.

@@ -193,6 +193,7 @@ kaydet("ayni_sorgu_sure", "parquet", f"{ort_p:.2f}", "s", "son 3 gün, magaza ba
 # ── 5. Delta: iki sürüm, zaman yolculuğu (Z7) ──────────────────────────────
 yaz("\n[5] Delta tablosu — sürüm 0: son gün hariç · sürüm 1: son gün eklenir")
 s3_sil(TABLO)                                    # temiz bir geçmişle başla
+spark.conf.set("spark.sql.parquet.compression.codec", "zstd")   # kodek deneyinin kararı (kanit/kodek-deneyi.txt)
 pq = spark.read.parquet(PARQUET)
 pq.filter(F.col("tarih") < F.lit(son_gun)).write.format("delta").mode("overwrite").partitionBy("tarih").save(TABLO)
 pq.filter(F.col("tarih") == F.lit(son_gun)).write.format("delta").mode("append").partitionBy("tarih").save(TABLO)
