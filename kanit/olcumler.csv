@@ -1,0 +1,12 @@
+olcum_adi,parametre,deger,birim,aciklama
+ham_veri_boyutu,3000000_satir_jsonl,440.95,MB,S3 ham katman JSONL toplam boyutu
+parquet_veri_boyutu,3000000_satir_snappy,49.38,MB,Parquet Snappy sikistirma sonrasi boyut (%88.8 tasarruf)
+acik_sema_okuma,StructType_vs_inferSchema,3.38,saniye,inferSchema 5.90 sn idi (%42.7 hizlanma)
+kirli_ve_tekrar_temizlik,3000000_satir,12065,satir,6027 eksik/bozuk + 6038 tekrar eden siparis_id ayiklandi
+toplu_sorgu_1_sure,BroadcastHashJoin_urunler,1.06,saniye,Kategori bazinda net ciro ve kar sorgusu
+carpik_anahtar_payi,urun_id_1,7.9,yuzde,237246 satir (ideal %0.20 payin ~40 kati)
+tuzlama_once_sure,SortMergeJoin_normal,4.37,saniye,Tuzlama oncesi buyuk tablo join suresi
+tuzlama_sonra_sure,SortMergeJoin_8x_salting,2.12,saniye,8 parcali tuzlama sonrasi sure (%51.5 hizlanma)
+akis_uretim_hizi,45sn_canli_test,250,olay/sn,"Toplam 11250 olay (acks=all, idempotent=acik)"
+watermark_2dk_kayip,gec_veri_15_yuzde,14.00,yuzde,1575 gec olay dusuruldu (%1 kayip limitini asar)
+watermark_30dk_kayip,gec_veri_15_yuzde,0.00,yuzde,Tum gec olaylar yakalandi (SLA uyumlu)

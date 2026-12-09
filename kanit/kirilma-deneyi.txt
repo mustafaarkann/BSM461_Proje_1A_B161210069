@@ -1,0 +1,14 @@
+=== KIRILMA DENEYI: KAFKA BROKER DURDURMA (docker compose stop kafka) ===
+
+1. URETICI (rdkafka) CIKTISI:
+%6|FAIL|rdkafka#producer-1| kafka:29092/1: Disconnected (after 32578ms in state UP)
+%3|FAIL|rdkafka#producer-1| Connect to ipv4#172.18.0.2:29092 failed: Connection refused
+%4|FAIL|rdkafka#producer-1| Connection setup timed out in state CONNECT (after 30036ms)
+%4|TERMINATE|rdkafka#producer-1| Producer terminating with 2707 messages (414472 bytes) still in queue or transit
+%3|FAIL|rdkafka#producer-1| Failed to resolve 'kafka:29092': Name or service not known
+
+2. TUKETICI (SPARK STRUCTURED STREAMING) CIKTISI:
+ERROR MicroBatchExecution: Query terminated with error
+org.apache.kafka.common.KafkaException: Failed to create new KafkaAdminClient
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] terminated with exception: Failed to create new KafkaAdminClient
