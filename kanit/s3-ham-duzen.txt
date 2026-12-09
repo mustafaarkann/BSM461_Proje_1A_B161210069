@@ -1,0 +1,9 @@
+s3://ham/satis/
+  satis/tarih=2026-11-28                                      1 dosya       85.00 MB
+  satis/tarih=2026-11-29                                      1 dosya       79.69 MB
+  satis/tarih=2026-11-30                                      1 dosya       53.13 MB
+  satis/tarih=2026-12-01                                      1 dosya       53.12 MB
+  satis/tarih=2026-12-02                                      1 dosya       53.13 MB
+  satis/tarih=2026-12-03                                      1 dosya       53.13 MB
+  satis/tarih=2026-12-04                                      1 dosya       63.75 MB
+  TOPLAM                                                      7 dosya      440.95 MB

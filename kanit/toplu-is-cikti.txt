@@ -1,0 +1,86 @@
+# toplu-is-cikti.txt — 2026-12-09 13:36:55
+======================================================================
+TOPLU HAT · şablon satis
+======================================================================
+
+[1] Ham JSONL: 7 dosya · 440.95 MB · ortalama 62.99 MB/dosya
+    Okuma+sayım, şema çıkarımı : 4.56, 1.41, 1.29 s → ort. 2.42 s
+    Okuma+sayım, açık şema     : 0.60, 0.64, 0.66 s → ort. 0.63 s
+
+[2] Kirli veri sayımı
+    Toplam ham satır          : 3,000,000
+    En az bir alanı boş satır : 6,037
+      boş olay_zamani : 0
+      boş siparis_id  : 1,001
+      boş magaza_id   : 1,037
+      boş urun_id     : 1,030
+      boş adet        : 1,004
+      boş birim_fiyat : 1,020
+      boş tur         : 945
+      (alan başına toplam 6,037; fark, birden çok alanı boş satırlardan gelir)
+    adet<=0 ya da fiyat<=0    : 0
+    Tekrar eden olay          : 6,028  (aynı siparis_id ikinci kez)
+    Satırın tamamı aynı tekrar: 6,028  (eşitse tekrarlar birebir kopya)
+    Net ciro tekrarlarla      : 9,749,046,845.33 TL
+    Net ciro tekilleştirilmiş : 9,729,101,019.63 TL  → fark 19,945,825.70 TL (%0.205)
+    Karantinaya yazıldı       : s3a://islenmis/karantina/satis/
+    Temiz tekil satır         : 2,987,935  (ayıklanan 12,065)
+
+[3] Parquet yazımı (snappy, tarih=... bölümlü)
+    Doğrudan yazım     : 56 dosya · 53.41 MB · ort. 977 KB/dosya · 9.73 s
+    repartition(tarih) : 7 dosya · 48.35 MB · ort. 6.91 MB/dosya · 5.66 s
+    JSON → Parquet     : 440.95 MB → 48.35 MB (%89.0 küçülme, 9.1x)
+
+[4] Aynı sorgu iki biçimde (son 3 gün, mağaza başına satış cirosu) — 3'er koşu
+    JSON    : 1.58, 1.26, 1.39 s → ort. 1.41 s
+    Parquet : 0.32, 0.19, 0.21 s → ort. 0.24 s  (5.9x hızlı)
+
+[5] Delta tablosu — sürüm 0: son gün hariç · sürüm 1: son gün eklenir
+    sürüm 0 · WRITE  · 2026-12-09 13:37:59 · eklenen satır: 2556005
+    sürüm 1 · WRITE  · 2026-12-09 13:38:00 · eklenen satır: 431930
+    versionAsOf 0 → 2,556,005 satır · güncel (sürüm 1) → 2,987,935 satır · fark 431,930 (= 2026-12-04 günü)
+
+[6] Toplu sorular
+    explain(mode=formatted) → kanit/explain-1.txt
+    Soru 1 süresi: 0.58, 0.03, 0.03 s → ort. 0.21 s (broadcast join)
+    kategori        satış    iade  iade%      net ciro (TL)       net kâr (TL)
+    ev          1,013,604  45,128   4.45   3,794,032,966.20   1,763,300,413.01
+    kozmetik      261,042  11,777   4.51   1,362,493,064.47     507,692,262.43
+    elektronik    295,956  13,236   4.47   1,004,379,730.89     331,903,976.01
+    spor          372,550  16,616   4.46     891,126,878.84     399,038,020.40
+    kırtasiye     236,837  10,394   4.39     872,240,376.61     359,847,289.64
+    oyuncak       246,653  10,903   4.42     871,953,326.42     330,275,471.66
+    giyim         144,788   6,374    4.4     488,083,962.45     158,029,954.49
+    gıda          117,210   5,239   4.47     444,790,713.76     173,341,246.84
+
+    Soru 2 — metrekare başına net ciro (20 mağaza)
+    mağaza şehir           m²      net ciro (TL)          TL/m²
+         3 Konya          711     695,400,306.65     978,059.50
+        20 Adana          372     346,903,478.32     932,536.23
+         1 Bursa          369     343,895,961.63     931,967.38
+         4 İzmir          746     692,728,109.89     928,589.96
+        11 Ankara         382     346,526,108.07     907,136.41
+        13 Adana          386     346,136,047.36     896,725.51
+        16 Sakarya        403     349,444,457.84     867,107.84
+         5 Sakarya        404     349,351,352.39     864,731.07
+         6 Kocaeli        808     697,777,535.98     863,586.06
+        18 Sakarya        418     348,358,105.20     833,392.60
+         8 Adana         1292   1,041,559,592.61     806,160.68
+        19 Ankara        1290   1,039,557,908.88     805,858.84
+         2 İzmir          461     348,802,975.80     756,622.51
+        15 Ankara         473     347,662,213.98     735,015.25
+        10 İstanbul       521     348,425,738.45     668,763.41
+        14 Bursa          521     347,684,564.97     667,340.82
+        17 Kocaeli        522     346,576,987.14     663,940.59
+         7 Bursa         1099     697,088,074.88     634,293.06
+         9 Konya          583     346,785,116.07     594,828.67
+        12 Eskişehir      586     348,436,383.53     594,601.34
+    Sonuç tabloları → analiz/sonuclar/ (soru1_kategori, soru2_magaza, desen_gun_saat)
+
+[7] Bölüm anahtarı adayları — 8 bölüme dağıtınca en dolu ÷ ortalama
+    urun_id         en büyük anahtar %20.57 · en dolu bölüm ÷ ortalama = 2.20
+    magaza_id       en büyük anahtar %10.71 · en dolu bölüm ÷ ortalama = 2.86
+    tarih           en büyük anahtar %19.28 · en dolu bölüm ÷ ortalama = 3.95
+    urun_id+tuz(8)  en büyük anahtar % 2.58 · en dolu bölüm ÷ ortalama = 1.43
+
+Bitti. Ölçümler → kanit/olcumler.csv

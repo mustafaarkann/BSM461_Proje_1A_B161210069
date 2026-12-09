@@ -1,15 +1,95 @@
-=== SORGU 1 FIZIKSEL PLANI (BROADCAST HASH JOIN) ===
-AdaptiveSparkPlan isFinalPlan=false
-+- Sort [toplam_ciro#3759 DESC NULLS LAST], true, 0
-   +- Exchange rangepartitioning(toplam_ciro#3759 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=1480]
-      +- HashAggregate(keys=[kategori#3673], functions=[count(1), sum(ciro#3716), sum(kar#3729)], output=[kategori#3673, islem_sayisi#3757L, toplam_ciro#3759, toplam_kar#3761])
-         +- Exchange hashpartitioning(kategori#3673, 8), ENSURE_REQUIREMENTS, [plan_id=1477]
-            +- HashAggregate(keys=[kategori#3673], functions=[partial_count(1), partial_sum(ciro#3716), partial_sum(kar#3729)], output=[kategori#3673, count#3858L, sum#3859, sum#3860])
-               +- Project [kategori#3673, (cast(adet#3639L as double) * birim_fiyat#3640) AS ciro#3716, (cast(adet#3639L as double) * (birim_fiyat#3640 - birim_maliyet#3675)) AS kar#3729]
-                  +- BroadcastHashJoin [urun_id#3645L], [cast(urun_id#3672 as bigint)], Inner, BuildRight, false
-                     :- Project [adet#3639L, birim_fiyat#3640, urun_id#3645L]
-                     :  +- Filter ((isnotnull(tur#3644) AND (tur#3644 = satis)) AND isnotnull(urun_id#3645L))
-                     :     +- FileScan parquet [adet#3639L,birim_fiyat#3640,tur#3644,urun_id#3645L,tarih#3646] Batched: true, DataFilters: [isnotnull(tur#3644), (tur#3644 = satis), isnotnull(urun_id#3645L)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[s3a://tablolar/satis], PartitionFilters: [], PushedFilters: [IsNotNull(tur), EqualTo(tur,satis), IsNotNull(urun_id)], ReadSchema: struct<adet:bigint,birim_fiyat:double,tur:string,urun_id:bigint>
-                     +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1472]
-                        +- Filter isnotnull(urun_id#3672)
-                           +- FileScan csv [urun_id#3672,kategori#3673,birim_maliyet#3675] Batched: false, DataFilters: [isnotnull(urun_id#3672)], Format: CSV, Location: InMemoryFileIndex(1 paths)[s3a://ham/boyut/satis/urunler.csv], PartitionFilters: [], PushedFilters: [IsNotNull(urun_id)], ReadSchema: struct<urun_id:int,kategori:string,birim_maliyet:double>
+=== Toplu Soru 1: kategori başına net ciro ve kâr — explain(mode="formatted") ===
+
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- Sort (14)
+   +- Exchange (13)
+      +- Project (12)
+         +- HashAggregate (11)
+            +- Exchange (10)
+               +- HashAggregate (9)
+                  +- Project (8)
+                     +- BroadcastHashJoin Inner BuildRight (7)
+                        :- Project (3)
+                        :  +- Filter (2)
+                        :     +- Scan parquet  (1)
+                        +- BroadcastExchange (6)
+                           +- Filter (5)
+                              +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [5]: [urun_id#2746L, adet#2747L, birim_fiyat#2748, tur#2749, tarih#2750]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [urun_id#2746L, adet#2747L, birim_fiyat#2748, tur#2749, tarih#2750]
+Condition : (tur#2749 IN (satis,iade) AND isnotnull(urun_id#2746L))
+
+(3) Project
+Output [4]: [urun_id#2746L, adet#2747L, birim_fiyat#2748, tur#2749]
+Input [5]: [urun_id#2746L, adet#2747L, birim_fiyat#2748, tur#2749, tarih#2750]
+
+(4) Scan csv 
+Output [3]: [urun_id#2776, kategori#2777, birim_maliyet#2779]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,birim_maliyet:double>
+
+(5) Filter
+Input [3]: [urun_id#2776, kategori#2777, birim_maliyet#2779]
+Condition : isnotnull(urun_id#2776)
+
+(6) BroadcastExchange
+Input [3]: [urun_id#2776, kategori#2777, birim_maliyet#2779]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=1996]
+
+(7) BroadcastHashJoin
+Left keys [1]: [urun_id#2746L]
+Right keys [1]: [cast(urun_id#2776 as bigint)]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [5]: [adet#2747L, birim_fiyat#2748, tur#2749, kategori#2777, birim_maliyet#2779]
+Input [7]: [urun_id#2746L, adet#2747L, birim_fiyat#2748, tur#2749, urun_id#2776, kategori#2777, birim_maliyet#2779]
+
+(9) HashAggregate
+Input [5]: [adet#2747L, birim_fiyat#2748, tur#2749, kategori#2777, birim_maliyet#2779]
+Keys [1]: [kategori#2777]
+Functions [4]: [partial_sum(cast((tur#2749 = satis) as int)), partial_sum(cast((tur#2749 = iade) as int)), partial_sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * birim_fiyat#2748)), partial_sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * (birim_fiyat#2748 - birim_maliyet#2779)))]
+Aggregate Attributes [4]: [sum#2928L, sum#2929L, sum#2930, sum#2931]
+Results [5]: [kategori#2777, sum#2932L, sum#2933L, sum#2934, sum#2935]
+
+(10) Exchange
+Input [5]: [kategori#2777, sum#2932L, sum#2933L, sum#2934, sum#2935]
+Arguments: hashpartitioning(kategori#2777, 8), ENSURE_REQUIREMENTS, [plan_id=2001]
+
+(11) HashAggregate
+Input [5]: [kategori#2777, sum#2932L, sum#2933L, sum#2934, sum#2935]
+Keys [1]: [kategori#2777]
+Functions [4]: [sum(cast((tur#2749 = satis) as int)), sum(cast((tur#2749 = iade) as int)), sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * birim_fiyat#2748)), sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * (birim_fiyat#2748 - birim_maliyet#2779)))]
+Aggregate Attributes [4]: [sum(cast((tur#2749 = satis) as int))#2831L, sum(cast((tur#2749 = iade) as int))#2833L, sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * birim_fiyat#2748))#2835, sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * (birim_fiyat#2748 - birim_maliyet#2779)))#2837]
+Results [5]: [kategori#2777, sum(cast((tur#2749 = satis) as int))#2831L AS satis_sayisi#2832L, sum(cast((tur#2749 = iade) as int))#2833L AS iade_sayisi#2834L, round(sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * birim_fiyat#2748))#2835, 2) AS net_ciro#2836, round(sum((cast((CASE WHEN (tur#2749 = satis) THEN 1 ELSE -1 END * adet#2747L) as double) * (birim_fiyat#2748 - birim_maliyet#2779)))#2837, 2) AS net_kar#2838]
+
+(12) Project
+Output [6]: [kategori#2777, satis_sayisi#2832L, iade_sayisi#2834L, net_ciro#2836, net_kar#2838, round((cast((iade_sayisi#2834L * 100) as double) / cast(satis_sayisi#2832L as double)), 2) AS iade_orani_yuzde#2844]
+Input [5]: [kategori#2777, satis_sayisi#2832L, iade_sayisi#2834L, net_ciro#2836, net_kar#2838]
+
+(13) Exchange
+Input [6]: [kategori#2777, satis_sayisi#2832L, iade_sayisi#2834L, net_ciro#2836, net_kar#2838, iade_orani_yuzde#2844]
+Arguments: rangepartitioning(net_ciro#2836 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2005]
+
+(14) Sort
+Input [6]: [kategori#2777, satis_sayisi#2832L, iade_sayisi#2834L, net_ciro#2836, net_kar#2838, iade_orani_yuzde#2844]
+Arguments: [net_ciro#2836 DESC NULLS LAST], true, 0
+
+(15) AdaptiveSparkPlan
+Output [6]: [kategori#2777, satis_sayisi#2832L, iade_sayisi#2834L, net_ciro#2836, net_kar#2838, iade_orani_yuzde#2844]
+Arguments: isFinalPlan=false
+
+
