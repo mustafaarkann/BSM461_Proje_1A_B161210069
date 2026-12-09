@@ -1,0 +1,4 @@
+# servis yükleyici — 2026-12-09 14:48:21
+MongoDB'ye upsert edilen sonuç: 9,935 (stok_durumu: 500 belge, magaza_ciro_canli: 116 belge)
+Uçtan uca gecikme (olayın Kafka'ya girişi → sonucun MongoDB'ye yazılışı), 9,935 ölçüm:
+  p50 2,560 ms · p95 3,615 ms · p99 3,666 ms · en büyük 3,668 ms

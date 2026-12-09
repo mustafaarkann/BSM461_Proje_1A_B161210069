@@ -1,47 +1,66 @@
 # -*- coding: utf-8 -*-
-import time
-from pymongo import MongoClient
+"""Servis deposu (Z6): toplu sonuçları MongoDB'ye yükler ve erişim desenlerinin gecikmesini ölçer.
 
-# MongoDB'ye baglan
-client = MongoClient("mongodb://mongo:27017/")
-db = client["satis_servis"]
+  docker compose exec araclar python is/servis_yaz.py
 
-# 1. Kategori ozet koleksiyonu (Toplu Soru 1 sonuclari)
-kategori_col = db["kategori_ozet"]
-kategori_col.delete_many({})
-kategori_verileri = [
-    {"_id": "ev", "kategori": "ev", "islem_sayisi": 1013604, "toplam_ciro": 3969766747.66, "toplam_kar": 1845087780.39},
-    {"_id": "kozmetik", "kategori": "kozmetik", "islem_sayisi": 261042, "toplam_ciro": 1426829886.44, "toplam_kar": 531782798.17},
-    {"_id": "elektronik", "kategori": "elektronik", "islem_sayisi": 295956, "toplam_ciro": 1051596887.27, "toplam_kar": 347527169.60},
-    {"_id": "spor", "kategori": "spor", "islem_sayisi": 372550, "toplam_ciro": 932591598.95, "toplam_kar": 417569893.80},
-    {"_id": "oyuncak", "kategori": "oyuncak", "islem_sayisi": 246653, "toplam_ciro": 912512482.49, "toplam_kar": 345663863.59},
-    {"_id": "kırtasiye", "kategori": "kırtasiye", "islem_sayisi": 236837, "toplam_ciro": 912237576.75, "toplam_kar": 376315470.15},
-    {"_id": "giyim", "kategori": "giyim", "islem_sayisi": 144788, "toplam_ciro": 510563309.14, "toplam_kar": 165245802.40},
-    {"_id": "gıda", "kategori": "gıda", "islem_sayisi": 117210, "toplam_ciro": 465545449.73, "toplam_kar": 181438871.74},
-]
-kategori_col.insert_many(kategori_verileri)
+Toplu sonuçlar is/toplu_is.py'nin yazdığı analiz/sonuclar/*.csv dosyalarından gelir (sabit sayı yok).
+Akış sonuçları (stok_durumu, magaza_ciro_canli) araclar/servis_yukleyici.py ile zaten yazılmıştır.
+Her erişim deseni 1.000 kez sorgulanır; p50/p99 kanit/servis-deposu.txt ve kanit/olcumler.csv'ye yazılır.
+"""
+import csv, sys, time
+from datetime import datetime
+from pymongo import MongoClient, ReplaceOne
 
-# 2. Magaza verimlilik koleksiyonu (Toplu Soru 2 sonuclari)
-magaza_col = db["magaza_verimlilik"]
-magaza_col.delete_many({})
-magaza_verileri = [
-    {"_id": 3, "magaza_id": 3, "sehir": "Konya", "metrekare": 711, "toplam_ciro": 727885961.45, "m2_basina_ciro": 1023749.59},
-    {"_id": 1, "magaza_id": 1, "sehir": "Bursa", "metrekare": 369, "toplam_ciro": 360556613.01, "m2_basina_ciro": 977118.19},
-    {"_id": 20, "magaza_id": 20, "sehir": "Adana", "metrekare": 372, "toplam_ciro": 362643259.20, "m2_basina_ciro": 974847.47},
-    {"_id": 4, "magaza_id": 4, "sehir": "İzmir", "metrekare": 746, "toplam_ciro": 724530715.85, "m2_basina_ciro": 971220.80},
-    {"_id": 11, "magaza_id": 11, "sehir": "Ankara", "metrekare": 382, "toplam_ciro": 362759848.41, "m2_basina_ciro": 949633.11},
-]
-magaza_col.insert_many(magaza_verileri)
+sys.path.insert(0, "/kit/is")
+from olcum import kaydet
 
-# 3. 100 sorguluk p99 gecikme testi (Senaryo karti siniri: p99 <= 2000 ms)
-sureler_ms = []
-for _ in range(100):
-    t0 = time.perf_counter()
-    _ = magaza_col.find_one({"_id": 3})
-    sureler_ms.append((time.perf_counter() - t0) * 1000)
+db = MongoClient("mongodb://mongo:27017/")["satis_servis"]
+cikti = [f"# servis deposu — {datetime.now():%Y-%m-%d %H:%M:%S} · MongoDB {db.client.server_info()['version']}"]
 
-sureler_ms.sort()
-p99_ms = sureler_ms[98]
-print(f"MongoDB yazilan kategori kaydi: {kategori_col.count_documents({})}")
-print(f"MongoDB yazilan magaza kaydi  : {magaza_col.count_documents({})}")
-print(f"Servis sorgusu p99 gecikmesi  : {p99_ms:.2f} ms (Senaryo siniri: <= 2000 ms)")
+
+def yukle(dosya, koleksiyon, anahtar, sayisal):
+    with open(f"/kit/analiz/sonuclar/{dosya}", encoding="utf-8") as f:
+        satirlar = list(csv.DictReader(f))
+    islem = []
+    for s in satirlar:
+        for k in sayisal:
+            s[k] = float(s[k]) if "." in s[k] else int(s[k])
+        s["_id"] = s[anahtar]
+        islem.append(ReplaceOne({"_id": s["_id"]}, s, upsert=True))      # idempotent: yeniden çalıştırmak çoğaltmaz
+    db[koleksiyon].bulk_write(islem)
+    cikti.append(f"{koleksiyon}: {len(satirlar)} belge upsert edildi ({dosya})")
+
+
+yukle("soru1_kategori.csv", "kategori_ozet", "kategori",
+      ["satis_sayisi", "iade_sayisi", "iade_orani_yuzde", "net_ciro", "net_kar"])
+yukle("soru2_magaza.csv", "magaza_verimlilik", "magaza_id", ["magaza_id", "metrekare", "net_ciro", "m2_basina_ciro"])
+db.magaza_verimlilik.create_index([("m2_basina_ciro", -1)])
+
+# en güncel pencere (akış sonuçları varsa)
+son_pencere = db.magaza_ciro_canli.find_one(sort=[("pencere_bas", -1)])
+desenler = {
+    "stok_tek_urun":        lambda: db.stok_durumu.find_one({"_id": 1}),
+    "kritik_stok_listesi":  lambda: list(db.stok_durumu.find({"kritik": True}, {"urun_id": 1, "guncel_stok": 1})),
+    "canli_ilk5_magaza":    lambda: list(db.magaza_ciro_canli.find({"pencere_bas": son_pencere["pencere_bas"]})
+                                         .sort("sira", 1)) if son_pencere else None,
+    "magaza_verimlilik_ilk5": lambda: list(db.magaza_verimlilik.find().sort("m2_basina_ciro", -1).limit(5)),
+    "kategori_ozet_hepsi":  lambda: list(db.kategori_ozet.find()),
+}
+cikti.append(f"Belge sayıları: stok_durumu {db.stok_durumu.count_documents({})} · magaza_ciro_canli "
+             f"{db.magaza_ciro_canli.count_documents({})} · kategori_ozet {db.kategori_ozet.count_documents({})} · "
+             f"magaza_verimlilik {db.magaza_verimlilik.count_documents({})}")
+cikti.append("Erişim deseni gecikmesi (1.000 sorgu, araclar kapsayıcısından ağ üzerinden; senaryo sınırı p99 ≤ 2.000 ms):")
+for ad, sorgu in desenler.items():
+    sorgu()                                                              # ısınma
+    s = []
+    for _ in range(1000):
+        t0 = time.perf_counter()
+        sorgu()
+        s.append((time.perf_counter() - t0) * 1000)
+    s.sort()
+    p50, p99 = s[499], s[989]
+    cikti.append(f"  {ad:<24} p50 {p50:6.2f} ms · p99 {p99:6.2f} ms · en büyük {s[-1]:6.2f} ms")
+    kaydet("servis_sorgu_p99", ad, f"{p99:.2f}", "ms", f"p50 {p50:.2f} ms", 1000, "is/servis_yaz.py")
+
+print("\n".join(cikti))
+open("/kit/kanit/servis-deposu.txt", "w", encoding="utf-8").write("\n".join(cikti) + "\n")

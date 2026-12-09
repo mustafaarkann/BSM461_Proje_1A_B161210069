@@ -1,0 +1,12 @@
+{"sorgu": "stok", "toplu": 0, "zaman": "2026-12-09T14:27:37.611Z", "girdi": 0, "islenen_hiz": 0, "sure_ms": 10148, "watermark": "1970-01-01T00:00:00.000Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 0, "zaman": "2026-12-09T14:27:37.863Z", "girdi": 0, "islenen_hiz": 0, "sure_ms": 8332, "watermark": "1970-01-01T00:00:00.000Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 1, "zaman": "2026-12-09T14:27:50.000Z", "girdi": 200, "islenen_hiz": 15, "sure_ms": 13317, "watermark": "1970-01-01T00:00:00.000Z", "geç_atilan": 0}
+{"sorgu": "stok", "toplu": 1, "zaman": "2026-12-09T14:27:50.001Z", "girdi": 200, "islenen_hiz": 14, "sure_ms": 14117, "watermark": "1970-01-01T00:00:00.000Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 2, "zaman": "2026-12-09T14:28:03.318Z", "girdi": 2611, "islenen_hiz": 220, "sure_ms": 11870, "watermark": "2026-12-09T13:57:49.830Z", "geç_atilan": 0}
+{"sorgu": "stok", "toplu": 2, "zaman": "2026-12-09T14:28:04.119Z", "girdi": 2812, "islenen_hiz": 216, "sure_ms": 13030, "watermark": "2026-12-09T13:57:49.830Z", "geç_atilan": 0}
+{"sorgu": "stok", "toplu": 3, "zaman": "2026-12-09T14:28:17.150Z", "girdi": 2606, "islenen_hiz": 187, "sure_ms": 13959, "watermark": "2026-12-09T13:58:03.860Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 3, "zaman": "2026-12-09T14:28:15.189Z", "girdi": 2403, "islenen_hiz": 160, "sure_ms": 15019, "watermark": "2026-12-09T13:58:02.858Z", "geç_atilan": 0}
+{"sorgu": "stok", "toplu": 4, "zaman": "2026-12-09T14:28:31.109Z", "girdi": 2407, "islenen_hiz": 202, "sure_ms": 11944, "watermark": "2026-12-09T13:58:16.885Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 4, "zaman": "2026-12-09T14:28:30.209Z", "girdi": 2811, "islenen_hiz": 216, "sure_ms": 13022, "watermark": "2026-12-09T13:58:14.882Z", "geç_atilan": 0}
+{"sorgu": "stok", "toplu": 5, "zaman": "2026-12-09T14:28:43.054Z", "girdi": 0, "islenen_hiz": 0, "sure_ms": 12443, "watermark": "2026-12-09T13:58:28.912Z", "geç_atilan": 0}
+{"sorgu": "ciro", "toplu": 5, "zaman": "2026-12-09T14:28:43.232Z", "girdi": 0, "islenen_hiz": 0, "sure_ms": 11530, "watermark": "2026-12-09T13:58:28.912Z", "geç_atilan": 0}

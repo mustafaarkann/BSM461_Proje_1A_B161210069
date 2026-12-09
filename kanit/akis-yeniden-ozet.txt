@@ -1,0 +1,5 @@
+# akış ölçüm özeti — etiket yeniden · watermark 30 minutes · tetik 2 seconds
+stok  girdi 15,623 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 1008 ms, p95 2499 ms · en yüksek işleme hızı 2,725 satır/s
+ciro  girdi 15,623 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 1130 ms, p95 2560 ms · en yüksek işleme hızı 2,660 satır/s
+olay  girdi 16,627 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 7894 ms, p95 11474 ms · en yüksek işleme hızı 1,907 satır/s
+son durum: kritik stoklu ürün 9 · son pencerede ilk 5 mağaza [(19, 7373088), (8, 7122438), (4, 4979484), (7, 4898999), (6, 4685202)]

@@ -1,0 +1,10 @@
+# servis deposu — 2026-12-09 14:48:36 · MongoDB 7.0.48
+kategori_ozet: 8 belge upsert edildi (soru1_kategori.csv)
+magaza_verimlilik: 20 belge upsert edildi (soru2_magaza.csv)
+Belge sayıları: stok_durumu 500 · magaza_ciro_canli 116 · kategori_ozet 8 · magaza_verimlilik 20
+Erişim deseni gecikmesi (1.000 sorgu, araclar kapsayıcısından ağ üzerinden; senaryo sınırı p99 ≤ 2.000 ms):
+  stok_tek_urun            p50   0.15 ms · p99   0.25 ms · en büyük   0.31 ms
+  kritik_stok_listesi      p50   0.19 ms · p99   0.33 ms · en büyük   0.49 ms
+  canli_ilk5_magaza        p50   0.27 ms · p99   0.41 ms · en büyük   0.47 ms
+  magaza_verimlilik_ilk5   p50   0.20 ms · p99   0.35 ms · en büyük   0.61 ms
+  kategori_ozet_hepsi      p50   0.15 ms · p99   0.25 ms · en büyük   0.33 ms

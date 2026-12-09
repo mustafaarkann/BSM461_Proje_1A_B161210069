@@ -1,0 +1,4 @@
+# akış ölçüm özeti — etiket wm2-gec30 · watermark 2 minutes · tetik 2 seconds
+stok  girdi 18,030 · watermark'a takılıp atılan 4,925 (%27.32) · mikro-yığın süresi ort. 759 ms, p95 1155 ms · en yüksek işleme hızı 1,162 satır/s
+ciro  girdi 18,030 · watermark'a takılıp atılan 4,925 (%27.32) · mikro-yığın süresi ort. 790 ms, p95 1220 ms · en yüksek işleme hızı 899 satır/s
+son durum: kritik stoklu ürün 6 · son pencerede ilk 5 mağaza [(8, 4711530), (19, 4627354), (4, 3160182), (7, 2918970), (6, 2888301)]

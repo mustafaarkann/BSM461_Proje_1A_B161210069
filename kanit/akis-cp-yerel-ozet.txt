@@ -1,0 +1,4 @@
+# akış ölçüm özeti — etiket cp-yerel (koşu sırasındaki adı: duman2) · watermark 30 minutes · tetik 2 seconds
+stok  girdi 8,025 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 1021 ms, p95 1146 ms · en yüksek işleme hızı 443 satır/s
+ciro  girdi 8,025 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 1053 ms, p95 1159 ms · en yüksek işleme hızı 426 satır/s
+son durum: kritik stoklu ürün 6 · son pencerede ilk 5 mağaza [(19, 2479389), (8, 2338454), (7, 1675335), (4, 1571531), (3, 1528248)]

@@ -1,0 +1,6 @@
+Kafka 'satislar-yeniden' konusundaki kayıt          : 24,049 (üreticinin tekrarları ve kirli kayıtlar dahil)
+  temizlendikten sonra tekil siparis_id  : 23,949  ← sonuçta olması gereken
+Delta olay tablosu (akış işinin yazdığı) : 23,949 satır · 23,949 tekil siparis_id · 15 commit
+Kayıp olay   : 0
+Çift yazılan : 0
+Sonuç        : TAM BİR KEZ: kayıp yok, çift yok

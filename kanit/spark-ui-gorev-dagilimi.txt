@@ -1,0 +1,16 @@
+# Spark UI görev dağılımı — is/spark_ui_goruntu.py, 2026-12-09 17:49 (Stages sekmesinden aktarıldı)
+# Broadcast ve AQE kapalı, 8 shuffle bölümü. Ekran görüntüsü: kanit/spark-ui-2.png (aşama 7)
+
+Aşama 7 — ÖNCE: sort-merge join, anahtar urun_id (8 görev, toplam görev süresi 5 s)
+  Shuffle okuma: 23.8 MiB / 2,988,435 kayıt · Taşma (bellek/disk): 19.0 MiB / 1821.3 KiB
+  Ölçüt                    En az            %25              Medyan           %75              En çok
+  Süre                     0.5 s            0.6 s            0.6 s            0.6 s            0.8 s
+  Shuffle okuma / kayıt    1.7 MiB/175,929  1.9 MiB/201,191  3.2 MiB/381,028  4.2 MiB/475,699  5 MiB/819,922
+  Taşma (disk)             0                0                0                0                1.8 MiB
+  → urun_id=1'in düştüğü görev (indeks 5): 819,922 kayıt, 0.8 s; diske taşan tek görev
+
+Aşama 16 — TUZLAMA: anahtar urun_id + tuz (8 parça) (8 görev, toplam görev süresi 5 s)
+  Shuffle okuma: 35.3 MiB / 2,991,935 kayıt · taşma yok
+  Ölçüt                    En az            %25              Medyan           %75              En çok
+  Süre                     0.6 s            0.6 s            0.6 s            0.7 s            0.7 s
+  Shuffle okuma / kayıt    2.7 MiB/221,887  3.2 MiB/284,217  4.5 MiB/392,179  6.2 MiB/521,544  6.4 MiB/534,521

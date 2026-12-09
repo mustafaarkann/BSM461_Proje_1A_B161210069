@@ -47,3 +47,14 @@ sicak_nokta_en_buyuk_anahtar,urun_id+tuz(8),2.58,yuzde,1,is/toplu_is.py,2026-12-
 sicak_nokta_bolum_orani,urun_id+tuz(8),1.43,kat,1,is/toplu_is.py,2026-12-09 14:21:06,8 bölüm; 1.00 = mükemmel denge
 atomik_deney,delta_kesinti_sonrasi_satir,2987935,satir,1,is/atomik_deney.py,2026-12-09 14:22:01,son sürüm 0
 atomik_deney,ciplak_parquet_kesinti_sonrasi_satir,-1,satir,1,is/atomik_deney.py,2026-12-09 14:22:01,OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+yeniden_baslatma,beklenen_tekil_olay,23949,olay,1,is/yeniden_kontrol.py,2026-12-09 14:45:29,Kafka 'satislar-yeniden'
+yeniden_baslatma,kayip_olay,0,olay,1,is/yeniden_kontrol.py,2026-12-09 14:45:29,
+yeniden_baslatma,cift_yazilan_olay,0,olay,1,is/yeniden_kontrol.py,2026-12-09 14:45:29,"TAM BİR KEZ: kayıp yok, çift yok"
+uctan_uca_gecikme,p50,2560,ms,9935,araclar/servis_yukleyici.py,2026-12-09 14:48:22,Kafka girişi → MongoDB yazımı
+uctan_uca_gecikme,p95,3615,ms,9935,araclar/servis_yukleyici.py,2026-12-09 14:48:22,Kafka girişi → MongoDB yazımı
+uctan_uca_gecikme,p99,3666,ms,9935,araclar/servis_yukleyici.py,2026-12-09 14:48:22,Kafka girişi → MongoDB yazımı
+servis_sorgu_p99,stok_tek_urun,0.25,ms,1000,is/servis_yaz.py,2026-12-09 14:48:36,p50 0.15 ms
+servis_sorgu_p99,kritik_stok_listesi,0.33,ms,1000,is/servis_yaz.py,2026-12-09 14:48:36,p50 0.19 ms
+servis_sorgu_p99,canli_ilk5_magaza,0.41,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.27 ms
+servis_sorgu_p99,magaza_verimlilik_ilk5,0.35,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.20 ms
+servis_sorgu_p99,kategori_ozet_hepsi,0.25,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.15 ms

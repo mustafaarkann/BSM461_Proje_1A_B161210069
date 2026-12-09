@@ -1,0 +1,4 @@
+# akış ölçüm özeti — etiket cp-s3 · watermark 30 minutes · tetik 2 seconds
+stok  girdi 8,025 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 13262 ms, p95 14117 ms · en yüksek işleme hızı 216 satır/s
+ciro  girdi 8,025 · watermark'a takılıp atılan 0 (%0.00) · mikro-yığın süresi ort. 13307 ms, p95 15019 ms · en yüksek işleme hızı 220 satır/s
+son durum: kritik stoklu ürün 6 · son pencerede ilk 5 mağaza [(19, 2508298), (8, 2352254), (7, 1726746), (4, 1614204), (3, 1556628)]
