@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 spark-warehouse/
+
+# canli gosterimin (--etiket demo) yazdigi dosyalar, kanit degil
+kanit/akis-demo*
