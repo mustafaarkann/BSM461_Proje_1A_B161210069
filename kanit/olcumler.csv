@@ -58,3 +58,29 @@ servis_sorgu_p99,kritik_stok_listesi,0.33,ms,1000,is/servis_yaz.py,2026-12-09 14
 servis_sorgu_p99,canli_ilk5_magaza,0.41,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.27 ms
 servis_sorgu_p99,magaza_verimlilik_ilk5,0.35,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.20 ms
 servis_sorgu_p99,kategori_ozet_hepsi,0.25,ms,1000,is/servis_yaz.py,2026-12-09 14:48:37,p50 0.15 ms
+watermark_atilan_oran,wm30-gec15,0.00,%,1,is/deney_akis.sh watermark,2026-12-09 14:31:28,atılan 0 / girdi 18039; kaynak kanit/akis-wm30-gec15-ozet.txt
+mikroyigin_sure_ort,wm30-gec15_stok,668,ms,46,is/deney_akis.sh watermark,2026-12-09 14:31:28,p95 1095 ms; kaynak kanit/akis-wm30-gec15-ozet.txt
+watermark_atilan_oran,wm30-gec30,0.00,%,1,is/deney_akis.sh watermark,2026-12-09 14:33:52,atılan 0 / girdi 18030; kaynak kanit/akis-wm30-gec30-ozet.txt
+mikroyigin_sure_ort,wm30-gec30_stok,938,ms,45,is/deney_akis.sh watermark,2026-12-09 14:33:52,p95 977 ms; kaynak kanit/akis-wm30-gec30-ozet.txt
+watermark_atilan_oran,wm2-gec15,13.38,%,1,is/deney_akis.sh watermark,2026-12-09 14:36:18,atılan 2414 / girdi 18039; kaynak kanit/akis-wm2-gec15-ozet.txt
+mikroyigin_sure_ort,wm2-gec15_stok,749,ms,46,is/deney_akis.sh watermark,2026-12-09 14:36:18,p95 1144 ms; kaynak kanit/akis-wm2-gec15-ozet.txt
+watermark_atilan_oran,wm2-gec30,27.32,%,1,is/deney_akis.sh watermark,2026-12-09 14:38:40,atılan 4925 / girdi 18030; kaynak kanit/akis-wm2-gec30-ozet.txt
+mikroyigin_sure_ort,wm2-gec30_stok,759,ms,45,is/deney_akis.sh watermark,2026-12-09 14:38:40,p95 1155 ms; kaynak kanit/akis-wm2-gec30-ozet.txt
+tepe_akisa_giren,toplam,1202401,olay,1,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"üretici 1.200.000 gönderdi; kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+tepe_giris_hizi_ort,stok,15978,olay/s,38,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"74 s boyunca; kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+tepe_en_yogun_yigin,stok,40095,olay,1,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"2 s'lik tek mikro-yığın; kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+tepe_isleme_hizi_max,stok,42603,satır/s,38,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+tepe_isleme_hizi_max,ciro,40824,satır/s,38,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+mikroyigin_sure_ort,tepe_stok,1179,ms,38,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"p95 1900 ms; 2 s'yi aşan yığın 1; kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+mikroyigin_sure_ort,tepe_ciro,1264,ms,38,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"p95 1908 ms; kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+tepe_watermark_atilan,stok,0,olay,1,is/deney_akis.sh tepe (HIZ=20000),2026-12-09 14:41:18,"kaynak kanit/akis-tepe.jsonl, akis-tepe-ozet.txt"
+mikroyigin_sure_ort,cp-s3_stok,13262,ms,4,is/akis_iskelet.py --checkpoint s3,2026-12-09 14:28:43,p95 14117 ms; girdi 8025 olay; kaynak kanit/akis-cp-s3-ozet.txt
+mikroyigin_sure_ort,cp-yerel_stok,1021,ms,21,is/akis_iskelet.py --checkpoint yerel,2026-12-09 14:27:00,p95 1146 ms; girdi 8025 olay; kaynak kanit/akis-cp-yerel-ozet.txt
+yeniden_baslatma,kafka_kayit,24049,kayıt,1,is/yeniden_kontrol.py,2026-12-09 14:44:38,tekrarlar ve kirli kayıtlar dahil; kaynak kanit/akis-yeniden-kontrol.txt
+yeniden_baslatma,delta_satir,23949,satır,1,is/yeniden_kontrol.py,2026-12-09 14:44:38,kaynak kanit/akis-yeniden-kontrol.txt
+kirilma_kayip_mesaj,kafka_broker_durdu,2707,mesaj,1,docker compose stop kafka,2026-12-09 16:21,414472 bayt üretici kuyruğunda kaldı; kaynak kanit/kirilma-deneyi.txt
+olay_basina_bayt,ham_jsonl,154,B,1,araclar/s3_liste.py,2026-12-09 16:39,440.95 MiB = ~462 milyon bayt / 3.000.000 olay; kaynak kanit/s3-ham-duzen.txt
+join_gorev_kayit,once_sortmerge_medyan,381028,kayıt,8,is/spark_ui_goruntu.py,2026-12-09 17:49,Spark UI aşama 7; kaynak kanit/spark-ui-gorev-dagilimi.txt
+join_gorev_kayit,once_sortmerge_en_cok,819922,kayıt,8,is/spark_ui_goruntu.py,2026-12-09 17:49,Spark UI aşama 7; kaynak kanit/spark-ui-gorev-dagilimi.txt
+join_gorev_kayit,tuzlama_medyan,392179,kayıt,8,is/spark_ui_goruntu.py,2026-12-09 17:49,Spark UI aşama 16; kaynak kanit/spark-ui-gorev-dagilimi.txt
+join_gorev_kayit,tuzlama_en_cok,534521,kayıt,8,is/spark_ui_goruntu.py,2026-12-09 17:49,Spark UI aşama 16; kaynak kanit/spark-ui-gorev-dagilimi.txt

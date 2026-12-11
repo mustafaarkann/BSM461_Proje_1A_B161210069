@@ -76,6 +76,15 @@ docker compose exec araclar python is/servis_yaz.py     # yalnızca toplu sonuç
 docker compose exec spark spark-submit is/spark_ui_goruntu.py   # 4 dk açık kalır: http://localhost:4040/stages/
 ```
 
+### 6. Ölçümleri tek tabloda toplama
+
+Akış, kırılma ve S3 deneyleri sonuçlarını kendi dosyalarına yazar. Bu betik o dosyalardaki sayıları okuyup
+`kanit/olcumler.csv`'ye ekler (yeni ölçüm yapmaz; aynı satırı iki kez eklemez):
+
+```bash
+python analiz/olcumleri_topla.py     # bilgisayarda Python 3, ek paket gerekmez
+```
+
 ## Dosyalar
 
 | Dosya | Ne yapar | Kanıt |
@@ -91,6 +100,7 @@ docker compose exec spark spark-submit is/spark_ui_goruntu.py   # 4 dk açık ka
 | `araclar/servis_yukleyici.py` | Kafka sonuç konuları → MongoDB (idempotent upsert), uçtan uca gecikme | `kanit/servis-yukleyici.txt` |
 | `is/servis_yaz.py` | Toplu sonuçlar → MongoDB, erişim desenlerinin p50/p99'u | `kanit/servis-deposu.txt` |
 | `is/olcum.py` | Bütün işlerin ortak ölçüm kaydedicisi | `kanit/olcumler.csv` |
+| `analiz/olcumleri_topla.py` | Akış, kırılma, S3 ve Spark UI kanıtlarındaki sayıları `olcumler.csv`'ye ekler | `kanit/olcumler.csv` |
 | `analiz/grafikler.py` | Grafikler (sayılar `analiz/sonuclar/*.csv`'den okunur) | `kanit/grafik-*.png` |
 | `araclar/s3_liste.py` | S3'teki klasörlerin dosya sayısı ve boyutu | `kanit/s3-ham-duzen.txt` |
 
